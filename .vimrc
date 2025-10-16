@@ -71,3 +71,9 @@ set wildoptions=pum
 
 " Language specific commands
 autocmd FileType fortran setlocal sw=2 ts=2 ignorecase
+
+" vimdiff colors
+hi DiffAdd    cterm=none ctermfg=none ctermbg=022
+hi DiffChange cterm=none ctermfg=187  ctermbg=053
+hi DiffDelete cterm=bold ctermfg=210  ctermbg=052
+hi DiffText   cterm=none ctermfg=none ctermbg=none
