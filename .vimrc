@@ -59,7 +59,20 @@ function! FormatBufferWithPrettier()
   if executable("prettier") && &modified && !empty(findfile('.prettierrc', expand('%:p:h') . ';'))
     let offset = Pos2Offset(getpos('.'))
     let tmperr = tempname()
-    silent execute '%!prettier --stdin-filepath % --cursor-offset ' . offset . ' 2> ' . tmperr
+    silent execute '%!prettier --no-color --stdin-filepath % --cursor-offset ' . offset . ' 2> ' . tmperr
+
+    " undo and error message when prettier return non-zero
+    if v:shell_error
+      undo
+      call cursor(Offset2Pos(offset))
+      " show error message
+      if filereadable(tmperr)
+        for line in readfile(tmperr)
+          echom line
+        endfor
+      endif
+      return
+    endif
 
     if filereadable(tmperr)
       call cursor(Offset2Pos(str2nr(readfile(tmperr)[-1])))
