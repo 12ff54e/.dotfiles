@@ -69,6 +69,11 @@ function! FormatBufferWithPrettier()
       if filereadable(tmperr)
         for line in readfile(tmperr)
           echom line
+          " jump to position indicated by error message
+          let match = matchlist(line, 'SyntaxError:.*(\(\d\+\):\(\d\+\))')
+          if !empty(match)
+            call cursor([str2nr(match[1]), str2nr(match[2])])
+          endif
         endfor
       endif
       return
