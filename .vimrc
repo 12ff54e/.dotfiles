@@ -101,6 +101,9 @@ runtime! ftplugin/man.vim
 set wildmenu
 set wildoptions=pum
 
+filetype plugin on
+packadd! matchit
+
 " Language specific commands
 autocmd FileType fortran setlocal sw=2 ts=2 ignorecase
 
