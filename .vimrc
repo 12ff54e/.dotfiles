@@ -122,3 +122,11 @@ endfunction
 function! Pos2Offset(pos)
   return line2byte(a:pos[1]) + a:pos[2] - 2
 endfunction
+
+" tmux
+if &term == "tmux-256color" || &term == "tmux"
+    map <esc>[5;5~ <C-PageUp>
+    map! <esc>[5;5~ <C-PageUp>
+    map <esc>[6;5~ <C-PageDown>
+    map! <esc>[6;5~ <C-PageDown>
+endif
