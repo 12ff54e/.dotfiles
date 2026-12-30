@@ -1,0 +1,22 @@
+:root {
+  /* Backgrounds */
+  --bg-recessed:  #111117;
+  --bg-primary:   #16161D; /* Eigengrau */
+  --bg-elevated:  #1E1E28;
+  --bg-hover:     #272734;
+  --bg-selection: #2C324B;
+  --border:       #313142;
+
+  /* Foregrounds */
+  --fg-primary:   #D6D7E1;
+  --fg-secondary: #9496A8;
+  --fg-muted:     #616375;
+
+  /* Accents */
+  --accent-primary:   #82A0E2;
+  --accent-secondary: #A894D6;
+  --color-success:    #7EB894;
+  --color-warning:    #D9B26F;
+  --color-error:      #D97C85;
+  --color-info:       #73B3BF;
+}

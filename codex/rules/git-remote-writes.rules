@@ -1,0 +1,21 @@
+# User-level Codex command rule; applies across permission profiles.
+# Prefix matching cannot cover aliases or commands hidden inside scripts.
+prefix_rule(
+    pattern=[["git", "/usr/bin/git", "/bin/git"], ["push", "send-pack", "http-push"]],
+    decision="prompt",
+    justification="Writing to a remote Git repository requires explicit user approval.",
+    match=[
+        "git push origin main",
+        "git push --force-with-lease",
+        "/usr/bin/git push --tags",
+        "/bin/git send-pack origin main",
+        "git http-push https://example.invalid/repo.git main",
+    ],
+    not_match=[
+        "git add example.txt",
+        "git commit -m example",
+        "git fetch origin",
+        "git pull --ff-only",
+        "git status",
+    ],
+)
