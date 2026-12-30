@@ -9,8 +9,11 @@ installs them.
 ./install.sh --apply
 ```
 
-The installer links Vim settings to `~/.vimrc` and personal instructions,
-agent definitions and the remote-write prompt rule into the Codex home.
+The installer links `~/.vimrc` and `~/.tmux.conf` to this checkout. The tmux
+settings enable the mouse, focus events and vi keys in copy mode.
+
+It also links personal instructions, agent definitions and the remote-write
+prompt rule into the Codex home.
 It honors `CODEX_HOME` and otherwise uses `~/.codex`. It leaves sign-in state,
 command approvals and `config.toml` alone.
 

@@ -65,6 +65,7 @@ def make_plan(args):
     # Paths become relative links, bytes become regular files.
     plan = {
         HOME / ".vimrc": ROOT / ".vimrc",
+        HOME / ".tmux.conf": ROOT / ".tmux.conf",
         CODEX / "AGENTS.md": ROOT / "codex/AGENTS.md",
     }
     for folder, pattern in (("agents", "*.toml"), ("rules", "git-remote-writes.rules")):
